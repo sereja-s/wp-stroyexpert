@@ -1,0 +1,83 @@
+<?php
+/**
+ * The template for displaying search results.
+ * 
+ * @package bootstrap-basic
+ */
+
+get_header();
+
+/**
+ * determine main column size from active sidebar
+ */
+$main_column_size = bootstrapBasicGetMainColumnSize();
+?> 
+<div class="page-content"><div class="container">
+	
+	
+	
+<div class="breadcrumb">
+<?php
+if(function_exists('bcn_display'))
+{
+	bcn_display();
+}
+?>
+</div>
+<header class="page-header">
+                            <h1 class="page-title"><?php 
+                            /* translators: %s Search value. */
+                            printf(__('Search Results for: %s', 'bootstrap-basic'), '<span>' . get_search_query() . '</span>'); 
+                            ?></h1>
+                        </header><!-- .page-header -->
+<div class="row">
+	
+
+	
+<div class="col-md-3"><div class="tit-f">Фильтр <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15 10.5A3.502 3.502 0 0 0 18.355 8H21a1 1 0 1 0 0-2h-2.645a3.502 3.502 0 0 0-6.71 0H3a1 1 0 0 0 0 2h8.645A3.502 3.502 0 0 0 15 10.5zM3 16a1 1 0 1 0 0 2h2.145a3.502 3.502 0 0 0 6.71 0H21a1 1 0 1 0 0-2h-9.145a3.502 3.502 0 0 0-6.71 0H3z" fill="#203f74"/></svg></div><?php echo do_shortcode("[woof sid='generator_677bcd143c3731']");?>
+</div>
+
+
+
+                <div class="col-md-9 content-area" id="main-column">
+                    <main id="main" class="site-main" role="main">
+						
+                        <?php if (have_posts()) { ?> 
+                        <div class="woocommerce woocommerce-page">
+						<ul class="products columns-3">
+                        <?php 
+                        // start the loop
+                        while (have_posts()) {
+                            the_post();?>
+						
+						
+						
+						
+						
+<?php $post_type = get_post_type( $post_id ) ?> 
+<? if ($post_type == 'product') {  ?><?php wc_get_template_part( 'content', 'product' );?> 
+<?php } else { ?>
+					
+							<?php } ?>  						
+						
+						
+						
+						
+						
+                            
+                           
+                       <?php } ?>
+							</ul></div>
+                        <?php 
+                        bootstrapBasicPagination();
+                        ?> 
+                        
+							
+							
+							<?php } else { ?> 
+                        <?php get_template_part('no-results', 'search'); ?>
+                        <?php } // endif; ?> 
+                    </main>
+                </div>
+ </div></div></div>
+<?php get_footer(); ?> 
